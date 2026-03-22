@@ -1,0 +1,21 @@
+services:
+  # La Base de Données (Postgres)
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: payload_user
+      POSTGRES_PASSWORD: mon_password_ia
+      POSTGRES_DB: can_you_hear_me
+    ports:
+      - "5432:5432"
+    volumes:
+      # C'est ici que tes données sont réellement stockées sur ton disque
+      - ./postgres_data:/var/lib/postgresql/data
+
+  # Optionnel : Une interface visuelle pour voir ta base (Adminer)
+  db-gui:
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"

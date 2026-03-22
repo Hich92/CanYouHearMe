@@ -26,7 +26,8 @@ export default buildConfig({
   },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL || '',
+      // On change URL par URI pour coller à ton fichier .env
+      connectionString: process.env.DATABASE_URI || '',
     },
   }),
   sharp,
